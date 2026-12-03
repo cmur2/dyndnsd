@@ -1,6 +1,5 @@
-# Minimal pure-Ruby replacement for the 'atomic' gem, covering the exact API
-# the vendored metriks code uses (Atomic.new, #value, #value=, #update,
-# #compare_and_swap). Mutex-guarded instead of relying on a native extension.
+# Minimal pure-Ruby replacement for the 'atomic' gem.
+# Mutex-guarded instead of relying on a native extension.
 module Metriks
   class Atomic
     def initialize(value = nil)
@@ -29,6 +28,14 @@ module Metriks
           false
         end
       end
+    end
+  end
+
+  def swap(new_value)
+    @mutex.synchronize do
+      old_value = @value
+      @value = new_value
+      old_value
     end
   end
 end

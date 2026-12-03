@@ -69,7 +69,7 @@ module Dyndnsd
     # @param keys [Array<Symbol>]
     # @param snapshot_keys [Array<Symbol>]
     # @return [void]
-    def write_metric(file, base_name, metric, keys, snapshot_keys = [])
+    def write_metric(file, base_name, metric, keys, _snapshot_keys = [])
       time = Time.now.to_i
 
       base_name = base_name.to_s.gsub(/ +/, '_')
@@ -79,15 +79,6 @@ module Dyndnsd
         name = key.to_s.gsub(/^get_/, '')
         value = metric.send(key)
         file.write("#{base_name}.#{name} #{value} #{time}\n")
-      end
-
-      unless snapshot_keys.empty?
-        snapshot = metric.snapshot
-        snapshot_keys.flatten.each do |key|
-          name = key.to_s.gsub(/^get_/, '')
-          value = snapshot.send(key)
-          file.write("#{base_name}.#{name} #{value} #{time}\n")
-        end
       end
     end
   end

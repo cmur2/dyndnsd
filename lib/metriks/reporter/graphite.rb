@@ -62,7 +62,7 @@ module Metriks::Reporter
       end
     end
 
-    def write_metric(base_name, metric, keys, snapshot_keys = [])
+    def write_metric(base_name, metric, keys, _snapshot_keys = [])
       time = Time.now.to_i
 
       base_name = base_name.to_s.gsub(/ +/, '_')
@@ -74,15 +74,6 @@ module Metriks::Reporter
         name = key.to_s.gsub(/^get_/, '')
         value = metric.send(key)
         socket.write("#{base_name}.#{name} #{value} #{time}\n")
-      end
-
-      unless snapshot_keys.empty?
-        snapshot = metric.snapshot
-        snapshot_keys.flatten.each do |key|
-          name = key.to_s.gsub(/^get_/, '')
-          value = snapshot.send(key)
-          socket.write("#{base_name}.#{name} #{value} #{time}\n")
-        end
       end
     rescue Errno::EPIPE
       socket.close

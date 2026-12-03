@@ -2,6 +2,7 @@
 # Copyright (c) 2012 Eric Lindvall, MIT licensed.
 # Trimmed to the subset dyndnsd uses (meters + registry + reporters).
 
+require 'metriks/atomic'
 
 module Metriks
   class EWMA

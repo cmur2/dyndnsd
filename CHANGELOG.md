@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.14.0 (December 3rd, 2026)
+
+IMPROVEMENTS:
+
+- fix `NoMethodError: undefined method 'swap' for an instance of Metriks::Atomic` after vendoring metriks
+
 ## 3.13.0 (November 13th, 2026)
 
 IMPROVEMENTS:
