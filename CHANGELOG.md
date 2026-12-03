@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.14.1 (December 3rd, 2026)
+
+IMPROVEMENTS:
+
+- fixup for 3.14.0 ineffective fix
+
 ## 3.14.0 (December 3rd, 2026)
 
 IMPROVEMENTS:

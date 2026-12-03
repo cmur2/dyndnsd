@@ -19,6 +19,14 @@ module Metriks
       @mutex.synchronize { @value = yield(@value) }
     end
 
+    def swap(new_value)
+      @mutex.synchronize do
+        old_value = @value
+        @value = new_value
+        old_value
+      end
+    end
+
     def compare_and_swap(expected, new_value)
       @mutex.synchronize do
         if @value == expected
@@ -28,14 +36,6 @@ module Metriks
           false
         end
       end
-    end
-  end
-
-  def swap(new_value)
-    @mutex.synchronize do
-      old_value = @value
-      @value = new_value
-      old_value
     end
   end
 end
