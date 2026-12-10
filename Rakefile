@@ -13,7 +13,7 @@ task :solargraph do
 end
 
 # renovate: datasource=github-tags depName=hadolint/hadolint
-hadolint_version = 'v2.15.1'
+hadolint_version = 'v2.16.1'
 
 # renovate: datasource=github-tags depName=aquasecurity/trivy
 trivy_version = 'v0.74.0'
