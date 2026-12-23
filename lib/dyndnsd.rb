@@ -210,6 +210,7 @@ module Dyndnsd
       return [422, {'X-DynDNS-Response' => 'hostname_missing'}, []] if !params['hostname']
 
       hostnames = params['hostname'].split(',')
+      return [422, {'X-DynDNS-Response' => 'hostname_missing'}, []] if hostnames.empty?
 
       # check for invalid hostnames
       invalid_hostnames = hostnames.select { |h| !Helper.fqdn_valid?(h, @domain) }
@@ -226,8 +227,8 @@ module Dyndnsd
           Dyndnsd.logger.warn "Invalid regex pattern '#{pattern}': #{e.message}"
           return [422, {'X-DynDNS-Response' => 'host_forbidden'}, []]
         end
-        # check for hostnames that match the regex
-        matches = hostnames.any? { |str| regex.match?(str) }
+        # check that all hostnames match the regex
+        matches = hostnames.all? { |str| regex.match?(str) }
         return [422, {'X-DynDNS-Response' => 'host_forbidden'}, []] if !matches
       else
         # check for hostnames that the user does not own
