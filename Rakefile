@@ -16,7 +16,7 @@ end
 hadolint_version = 'v2.20.0'
 
 # renovate: datasource=github-tags depName=aquasecurity/trivy
-trivy_version = 'v0.74.0'
+trivy_version = 'v0.77.0'
 
 namespace :docker do
   ci_image = 'cmur2/dyndnsd:ci'
